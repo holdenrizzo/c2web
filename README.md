@@ -1,5 +1,5 @@
 <h1 align="center">c2web</h1>
-<h6 align="center">C++ Framework designed to create websites through CXX sources.</h6>
+<h6 align="center">A framework designed to create interactive and stylish websites using C++.</h6>
 
 <div align="center">
 
