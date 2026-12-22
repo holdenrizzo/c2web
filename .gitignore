@@ -1,3 +1,5 @@
 build/
 lib/
 .env
+.cache/
+compile_commands.json
