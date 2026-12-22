@@ -3,7 +3,7 @@ NAME = C2WEB
 CC = clang++
 CFLAGS = -Iinclude -Wall -Wextra -Werror
 
-SRC = $(wildcard src/*.cpp)
+SRC = $(wildcard src/*.cpp src/tags/*.cpp)
 OBJ = $(patsubst src/%.cpp, build/%.o,$(SRC))
 
 TARGET = build/$(NAME)
@@ -18,7 +18,7 @@ $(TARGET): $(OBJ)
 	$(CC) $(OBJ) -o $(TARGET)
 
 build/%.o: src/%.cpp
-	mkdir -p build
+	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

@@ -3,69 +3,12 @@
 #include <string>
 #include <vector>
 #include <fstream>
+#include "Element.hpp"
+#include "tags/Header.hpp"
+#include "tags/P.hpp"
+#include "tags/Title.hpp"
 
 namespace c2web {
-    struct Element {
-        std::string name;
-        std::string content;
-        std::vector<std::string> attributes;
-
-        Element* parent = nullptr;
-        std::vector<std::unique_ptr<Element>> children;
-
-        virtual std::string Render() = 0;
-        virtual ~Element() = default;
-    };
-
-    class Header {
-        public:
-            std::vector<std::string> head;
-
-            Header(std::vector<std::string> src) {
-                this->head = src;
-            }
-    };
-
-    class Tag_P : public Element {
-        public:
-            Tag_P(std::string text, std::vector<std::string> attributes_) {
-                name = "title";
-                content = text;
-                attributes = std::move(attributes_);
-            }
-
-            std::string Render() override {
-                std::string attribute_string;
-                for (const auto& attribute_ : attributes) {
-                    attribute_string += " " + attribute_;
-                }
-
-                auto parsed = "<" + name + attribute_string + ">" + content + "</" + name + ">";
-                
-                return parsed;
-            };
-    };
-
-    class Tag_Title : public Element {
-        public:
-            Tag_Title(std::string text, std::vector<std::string> attributes_) {
-                name = "title";
-                content = text;
-                attributes = attributes_;
-            }
-
-            std::string Render() override {
-                std::string attribute_string;
-                for (const auto& attribute_ : attributes) {
-                    attribute_string += " " + attribute_;
-                }
-
-                auto parsed = "<" + name + attribute_string + ">" + content + "</" + name + ">";
-
-                return parsed;
-            }
-    };
-
     class DOM {
         public:
             std::vector<std::string> body;
@@ -79,15 +22,15 @@ namespace c2web {
         }
 
         out << "<!DOCTYPE html>\n";
-        
+
         // <html> tag
         out << "<html>\n";
 
         // <head> tag
         out << "<head>\n";
-        
-        for (const auto& src : head.head) {
-            out << src << '\n';
+
+        for (const auto& head_src : head.head) {
+            out << head_src << '\n';
         };
 
         out << "</head>\n";
@@ -95,8 +38,8 @@ namespace c2web {
         // <body> tag
         out << "<body>\n";
 
-        for (const auto& src : body) {
-            out << src << '\n';
+        for (const auto& body_src : body) {
+            out << body_src << '\n';
         };
 
         out << "</body>\n";
@@ -115,7 +58,7 @@ int main() {
         title.Render(),
     });
 
-    c2web::Tag_P test("Hello world", std::vector<std::string>{"id='test'"});
+    c2web::Tag_P test("Hello world", std::vector<std::string>{"style='color:red;'"});
 
     document.body = {
         test.Render()
